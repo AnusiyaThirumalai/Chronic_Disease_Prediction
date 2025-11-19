@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CKD Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>Chronic Kidney Disease Prediction</h2>
+
+    <form method="POST">
+        <div class="grid">
+            {% for f in features %}
+            <div>
+                <label>{{ f }}</label>
+                <input name="{{ f }}" required>
+            </div>
+            {% endfor %}
+        </div>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if predictions %}
+    <h3>Results:</h3>
+    <table>
+        <tr><th>Model</th><th>Prediction</th></tr>
+        {% for model, pred in predictions.items() %}
+        <tr>
+            <td>{{ model }}</td>
+            <td>{{ pred }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</div>
+
+</body>
+</html>
